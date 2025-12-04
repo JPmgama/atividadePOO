@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+public class Forca {
+    static Scanner scanner = new Scanner(System.in);
+    static String[] banco = {"java", "programa", "teclado", "computador", "janela"};
+
+    public static void main(String[] args) {
+        String palavra = escolherPalavra();
+        jogar(palavra);
+    }
+
+    static String escolherPalavra() {
+        System.out.println("Escolha uma palavra do banco:");
+        for (int i = 0; i < banco.length; i++) {
+            System.out.println((i + 1) + " - " + banco[i]);
+        }
+        int escolha = scanner.nextInt();
+        scanner.nextLine();
+        return banco[escolha - 1];
+    }
+
+    static void jogar(String palavra) {
+        char[] oculto = gerarOculto(palavra);
+        int erros = 0;
+
+        while (erros < 6 && !completou(oculto)) {
+            System.out.println("Palavra: " + String.valueOf(oculto));
+            System.out.println("Erros: " + erros + "/6");
+            char letra = lerLetra();
+
+            if (!revelarLetra(palavra, oculto, letra)) {
+                erros++;
+            }
+        }
+
+        if (completou(oculto)) {
+            System.out.println("Você venceu! Palavra: " + palavra);
+        } else {
+            System.out.println("Você perdeu! Palavra era: " + palavra);
+        }
+    }
+
+    static char[] gerarOculto(String palavra) {
+        char[] oculto = new char[palavra.length()];
+        for (int i = 0; i < oculto.length; i++) {
+            oculto[i] = '_';
+        }
+        return oculto;
+    }
+
+    static char lerLetra() {
+        System.out.print("Digite uma letra: ");
+        return scanner.nextLine().charAt(0);
+    }
+
+    static boolean revelarLetra(String palavra, char[] oculto, char letra) {
+        boolean achou = false;
+        char[] vetor = palavra.toCharArray();
+        for (int i = 0; i < vetor.length; i++) {
+            if (vetor[i] == letra) {
+                oculto[i] = letra;
+                achou = true;
+            }
+        }
+        return achou;
+    }
+
+    static boolean completou(char[] oculto) {
+        for (char c : oculto) {
+            if (c == '_') return false;
+        }
+        return true;
+    }
+}
